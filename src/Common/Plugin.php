@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace Jswebforge\ModernImageFormatReplacer\Common;
 
+use Jswebforge\ModernImageFormatReplacer\Controllers\MediaScreenController;
 use Jswebforge\ModernImageFormatReplacer\Controllers\ReplaceController;
 use Jswebforge\ModernImageFormatReplacer\Controllers\SettingsController;
 
@@ -119,6 +120,10 @@ class Plugin {
 
 		if ( is_admin() ) {
 			$services[] = new SettingsController();
+
+			if ( self::is_webp_uploads_active() ) {
+				$services[] = new MediaScreenController();
+			}
 		}
 
 		return $services;

@@ -1,0 +1,15 @@
+/*
+ * Styles for the "Replace file" buttons (media modal, media library, attachment
+ * edit screen). Loaded together with assets/js/media-replace.js.
+ *
+ * Tailwind without Preflight, so wp-admin styles stay untouched.
+ * Note: wp-admin CSS is not layered and wins over layered utilities.
+ * Use the important modifier (mifr:mt-4!) where a utility must win.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(mifr);
+
+/* stylelint-disable-next-line at-rule-prelude-no-invalid -- source() */
+@import "tailwindcss/utilities.css" layer(utilities) prefix(mifr) source(none);
+@source "../js/media-replace.js";
+@source "../../src/Controllers/MediaScreenController.php";

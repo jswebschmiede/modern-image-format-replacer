@@ -1,14 +1,30 @@
 /**
- * Media modal entry: adds a "Replace file" button to the attachment details.
+ * "Replace file" for image attachments.
  *
- * Covers the sidebar of the media modal (block editor, "Add Media") and the
- * two-column details of the media library grid. Both views are
- * wp.media.view.Attachment.Details or extend it.
+ * - Media modal sidebar (block editor, "Add Media") and the two-column details
+ *   of the media library grid: the button is added to
+ *   wp.media.view.Attachment.Details, which both views are or extend.
+ * - Media list view and attachment edit screen: PHP renders buttons with
+ *   [data-mifr-replace] (src/Controllers/MediaScreenController.php).
  */
 import apiFetch from '@wordpress/api-fetch';
 import { __, _n, sprintf } from '@wordpress/i18n';
+import '../css/media-replace.css';
 
 const ACCEPT = 'image/jpeg,image/png,image/gif,image/webp,image/avif';
+
+/*
+ * Tailwind classes. Core's unlayered `.wp-core-ui .button-link` underlines,
+ * so no-underline needs the important modifier.
+ */
+const BUTTON_CLASSES = 'button-link mifr-replace-file mifr:no-underline!';
+const ACTIONS_CLASSES = [
+	'mifr:flex',
+	'mifr:flex-wrap',
+	'mifr:items-baseline',
+	'mifr:gap-x-1',
+];
+
 const Details = window.wp?.media?.view?.Attachment?.Details;
 
 if ( Details ) {
@@ -16,17 +32,26 @@ if ( Details ) {
 
 	Details.prototype.render = function ( ...args ) {
 		const result = render.apply( this, args );
-		addReplaceButton( this );
+		addModalButton( this );
 		return result;
 	};
 }
 
+document.addEventListener( 'click', ( event ) => {
+	const button = event.target.closest( '[data-mifr-replace]' );
+
+	if ( button ) {
+		event.preventDefault();
+		pickFile( ( file ) => replaceOnPage( button, file ) );
+	}
+} );
+
 /**
- * Inserts the button into a rendered details view.
+ * Inserts the button into a rendered details view of the media modal.
  *
  * @param {Object} view wp.media.view.Attachment.Details instance.
  */
-function addReplaceButton( view ) {
+function addModalButton( view ) {
 	const data = view.model.toJSON();
 
 	// Same condition core uses for "Edit more details".
@@ -36,15 +61,13 @@ function addReplaceButton( view ) {
 
 	const button = document.createElement( 'button' );
 	button.type = 'button';
-	button.className = 'button-link mifr-replace-file';
+	button.className = BUTTON_CLASSES;
 	button.textContent = __( 'Replace file', 'modern-image-format-replacer' );
 
-	const status = document.createElement( 'div' );
-	status.className = 'mifr-replace-status';
-	status.setAttribute( 'role', 'status' );
+	const status = createStatus( 'div' );
 
 	button.addEventListener( 'click', () =>
-		pickFile( ( file ) => replace( view, file, button, status ) )
+		pickFile( ( file ) => replaceInModal( view, file, button, status ) )
 	);
 
 	const removeButton = view.el.querySelector(
@@ -57,6 +80,9 @@ function addReplaceButton( view ) {
 		const separator = document.createElement( 'span' );
 		separator.className = 'links-separator';
 		separator.textContent = '|';
+
+		// Spacing no longer depends on whitespace between the template's elements.
+		actions.classList.add( ...ACTIONS_CLASSES );
 
 		if ( removeButton && actions.contains( removeButton ) ) {
 			removeButton.before( button, separator );
@@ -80,6 +106,85 @@ function addReplaceButton( view ) {
 }
 
 /**
+ * Replaces the file from the media modal and updates the attachment model.
+ *
+ * @param {Object}            view   Details view.
+ * @param {File}              file   New image.
+ * @param {HTMLButtonElement} button Replace button.
+ * @param {HTMLElement}       status Status line.
+ */
+async function replaceInModal( view, file, button, status ) {
+	const { model } = view;
+
+	if ( ! confirmReplace( model.get( 'filename' ), file ) ) {
+		return;
+	}
+
+	button.disabled = true;
+	status.textContent = __( 'Replacing…', 'modern-image-format-replacer' );
+
+	try {
+		const { attachment, updated_posts: updatedPosts } = await sendFile(
+			model.id,
+			file
+		);
+		const urls = getUrls( attachment );
+
+		await reloadFromServer( urls );
+		model.set( attachment );
+
+		// Details views do not re-render on model changes.
+		if ( view.el.isConnected ) {
+			view.render();
+			view.el.querySelector( '.mifr-replace-status' ).textContent =
+				getDoneMessage( updatedPosts );
+		}
+
+		refreshImages( urls );
+	} catch ( error ) {
+		button.disabled = false;
+		status.textContent = getErrorMessage( error );
+	}
+}
+
+/**
+ * Replaces the file from a PHP rendered button and reloads the page.
+ *
+ * @param {HTMLButtonElement} button Button with data-mifr-replace (ID) and data-mifr-filename.
+ * @param {File}              file   New image.
+ */
+async function replaceOnPage( button, file ) {
+	if ( ! confirmReplace( button.dataset.mifrFilename, file ) ) {
+		return;
+	}
+
+	let status = button.parentElement.querySelector( '.mifr-replace-status' );
+
+	if ( ! status ) {
+		status = createStatus( 'span' );
+		status.classList.add( 'mifr:ms-1' );
+		button.after( status );
+	}
+
+	button.disabled = true;
+	status.textContent = __( 'Replacing…', 'modern-image-format-replacer' );
+
+	try {
+		const { attachment, updated_posts: updatedPosts } = await sendFile(
+			Number( button.dataset.mifrReplace ),
+			file
+		);
+
+		status.textContent = getDoneMessage( updatedPosts );
+		await reloadFromServer( getUrls( attachment ) );
+		window.location.reload();
+	} catch ( error ) {
+		button.disabled = false;
+		status.textContent = getErrorMessage( error );
+	}
+}
+
+/**
  * Opens the browser's file dialog.
  *
  * @param {(file: File) => void} onSelect Receives the selected file.
@@ -97,76 +202,88 @@ function pickFile( onSelect ) {
 }
 
 /**
- * Uploads the file and updates the attachment model.
+ * Asks before the old files are deleted.
  *
- * @param {Object}            view   Details view.
- * @param {File}              file   New image.
- * @param {HTMLButtonElement} button Replace button.
- * @param {HTMLElement}       status Status line below the button.
+ * @param {string} currentName Current file name.
+ * @param {File}   file        New image.
+ * @return {boolean} Whether the user confirmed.
  */
-async function replace( view, file, button, status ) {
-	const { model } = view;
-
+function confirmReplace( currentName, file ) {
 	// eslint-disable-next-line no-alert -- Deleting the old files cannot be undone.
-	const confirmed = window.confirm(
+	return window.confirm(
 		sprintf(
 			/* translators: 1: current file name, 2: name of the selected file. */
 			__(
 				'Replace "%1$s" with "%2$s"? The current file and all its sizes will be deleted. The attachment keeps its ID, title and file name. Links in posts are updated to the new sizes.',
 				'modern-image-format-replacer'
 			),
-			model.get( 'filename' ),
+			currentName,
 			file.name
 		)
 	);
+}
 
-	if ( ! confirmed ) {
-		return;
-	}
-
-	button.disabled = true;
-	status.textContent = __( 'Replacing…', 'modern-image-format-replacer' );
-
+/**
+ * Uploads the new image to the replace route.
+ *
+ * @param {number} id   Attachment ID.
+ * @param {File}   file New image.
+ * @return {Promise<Object>} { attachment, updated_posts }.
+ */
+function sendFile( id, file ) {
 	const body = new window.FormData();
 	body.append( 'file', file );
 
-	try {
-		const { attachment, updated_posts: updatedPosts } = await apiFetch( {
-			path: `/modern-image-format-replacer/v1/attachments/${ model.id }/replace`,
-			method: 'POST',
-			body,
-		} );
-		const urls = getUrls( attachment );
+	return apiFetch( {
+		path: `/modern-image-format-replacer/v1/attachments/${ id }/replace`,
+		method: 'POST',
+		body,
+	} );
+}
 
-		await reloadFromServer( urls );
-		model.set( attachment );
+/**
+ * Creates an empty status element that screen readers announce.
+ *
+ * @param {string} tagName Element name.
+ * @return {HTMLElement} Status element.
+ */
+function createStatus( tagName ) {
+	const status = document.createElement( tagName );
+	status.className = 'mifr-replace-status';
+	status.setAttribute( 'role', 'status' );
+	return status;
+}
 
-		// Details views do not re-render on model changes.
-		if ( view.el.isConnected ) {
-			view.render();
-			view.el.querySelector( '.mifr-replace-status' ).textContent =
-				sprintf(
-					/* translators: %d: number of posts whose image links were updated. */
-					_n(
-						'File replaced. Links updated in %d post.',
-						'File replaced. Links updated in %d posts.',
-						updatedPosts,
-						'modern-image-format-replacer'
-					),
-					updatedPosts
-				);
-		}
+/**
+ * Returns the success message.
+ *
+ * @param {number} updatedPosts Number of posts whose links were updated.
+ * @return {string} Message.
+ */
+function getDoneMessage( updatedPosts ) {
+	return sprintf(
+		/* translators: %d: number of posts whose image links were updated. */
+		_n(
+			'File replaced. Links updated in %d post.',
+			'File replaced. Links updated in %d posts.',
+			updatedPosts,
+			'modern-image-format-replacer'
+		),
+		updatedPosts
+	);
+}
 
-		refreshImages( urls );
-	} catch ( error ) {
-		button.disabled = false;
-		status.textContent =
-			error?.message ||
-			__(
-				'The file could not be replaced.',
-				'modern-image-format-replacer'
-			);
-	}
+/**
+ * Returns the error message of a failed request.
+ *
+ * @param {Object} error apiFetch error.
+ * @return {string} Message.
+ */
+function getErrorMessage( error ) {
+	return (
+		error?.message ||
+		__( 'The file could not be replaced.', 'modern-image-format-replacer' )
+	);
 }
 
 /**

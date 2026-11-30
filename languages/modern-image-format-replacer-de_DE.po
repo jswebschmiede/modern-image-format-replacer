@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-11T15:13:13+00:00\n"
-"PO-Revision-Date: 2026-11-30T13:20:15+00:00\n"
+"PO-Revision-Date: 2026-11-30T13:31:49+00:00\n"
 "Language: de_DE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
@@ -37,6 +37,11 @@ msgstr ""
 #: modern-image-format-replacer.php:51
 msgid "Run composer install in the plugin directory to generate the autoloader."
 msgstr "Führe composer install im Plugin-Verzeichnis aus, um den Autoloader zu erzeugen."
+
+#: src/Controllers/MediaScreenController.php:92
+#: build/media-replace.js:1
+msgid "Replace file"
+msgstr "Datei ersetzen"
 
 #: src/Controllers/ReplaceController.php:89
 msgid "Sorry, you are not allowed to replace this file."
@@ -88,18 +93,15 @@ msgid "You have unsaved changes."
 msgstr "Du hast ungespeicherte Änderungen."
 
 #: build/media-replace.js:1
-msgid "Replace file"
-msgstr "Datei ersetzen"
+#: build/media-replace.js:3
+msgid "Replacing…"
+msgstr "Wird ersetzt …"
 
 #. translators: 1: current file name, 2: name of the selected file.
 #: build/media-replace.js:2
 #, js-format
 msgid "Replace \"%1$s\" with \"%2$s\"? The current file and all its sizes will be deleted. The attachment keeps its ID, title and file name. Links in posts are updated to the new sizes."
 msgstr "„%1$s“ durch „%2$s“ ersetzen? Die aktuelle Datei und alle ihre Größen werden gelöscht. Der Anhang behält ID, Titel und Dateinamen. Links in Beiträgen werden auf die neuen Größen umgestellt."
-
-#: build/media-replace.js:2
-msgid "Replacing…"
-msgstr "Wird ersetzt …"
 
 #. translators: %d: number of posts whose image links were updated.
 #: build/media-replace.js:3

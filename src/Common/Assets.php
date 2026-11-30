@@ -38,10 +38,26 @@ class Assets implements Hookable {
 	public function init(): void {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin' ) );
 		add_action( 'wp_enqueue_media', array( $this, 'enqueue_media_replace' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_media_replace_on_screens' ) );
 	}
 
 	/**
-	 * Enqueues the replace button wherever the media modal or the media library grid loads.
+	 * Enqueues the replace script on the media list view and the attachment edit screen.
+	 *
+	 * Neither loads the media modal, so wp_enqueue_media does not fire there.
+	 *
+	 * @return void
+	 */
+	public function enqueue_media_replace_on_screens(): void {
+		$screen = get_current_screen();
+
+		if ( $screen instanceof \WP_Screen && in_array( $screen->id, array( 'upload', 'attachment' ), true ) ) {
+			$this->enqueue_media_replace();
+		}
+	}
+
+	/**
+	 * Enqueues the replace script wherever the media modal or the media library grid loads.
 	 *
 	 * @return void
 	 */
@@ -50,8 +66,10 @@ class Assets implements Hookable {
 			return;
 		}
 
-		if ( $this->register_entry( 'media-replace', self::MEDIA_REPLACE_HANDLE, array( 'media-views' ) ) ) {
+		// The script is deferred, so it runs after media-views wherever that loads; no hard dependency.
+		if ( wp_script_is( self::MEDIA_REPLACE_HANDLE, 'registered' ) || $this->register_entry( 'media-replace', self::MEDIA_REPLACE_HANDLE ) ) {
 			wp_enqueue_script( self::MEDIA_REPLACE_HANDLE );
+			wp_enqueue_style( self::MEDIA_REPLACE_HANDLE );
 		}
 	}
 
@@ -87,12 +105,11 @@ class Assets implements Hookable {
 	/**
 	 * Registers the script and style of one build entry under the same handle.
 	 *
-	 * @param string   $entry              Entry name from webpack.config.js.
-	 * @param string   $handle             Script and style handle.
-	 * @param string[] $extra_dependencies Script handles the build cannot detect (globals like wp.media).
+	 * @param string $entry  Entry name from webpack.config.js.
+	 * @param string $handle Script and style handle.
 	 * @return bool False when the entry has not been built yet.
 	 */
-	private function register_entry( string $entry, string $handle, array $extra_dependencies = array() ): bool {
+	private function register_entry( string $entry, string $handle ): bool {
 		$build_dir  = plugin_dir_path( MODERN_IMAGE_FORMAT_REPLACER_PLUGIN_FILE ) . 'build/';
 		$build_url  = plugin_dir_url( MODERN_IMAGE_FORMAT_REPLACER_PLUGIN_FILE ) . 'build/';
 		$asset_file = $build_dir . $entry . '.asset.php';
@@ -110,7 +127,7 @@ class Assets implements Hookable {
 			wp_register_script(
 				$handle,
 				$build_url . $entry . '.js',
-				array_merge( $dependencies, $extra_dependencies ),
+				$dependencies,
 				$version,
 				array(
 					'in_footer' => true,
