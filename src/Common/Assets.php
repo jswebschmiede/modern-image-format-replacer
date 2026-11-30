@@ -9,22 +9,15 @@ declare( strict_types=1 );
 
 namespace Jswebforge\ModernImageFormatReplacer\Common;
 
-use Jswebforge\ModernImageFormatReplacer\Models\SettingsModel;
-
 \defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the build/ entries and enqueues the admin entry on plugin screens.
+ * Registers the build/ entries and enqueues the replace script where media is managed.
  *
  * Every entry in webpack.config.js produces build/<entry>.js, build/<entry>.css
  * and build/<entry>.asset.php (dependencies and content hash).
  */
 class Assets implements Hookable {
-	/**
-	 * Handle of the admin script and style.
-	 */
-	public const string ADMIN_HANDLE = 'modern-image-format-replacer-admin';
-
 	/**
 	 * Handle of the media modal script (replace button).
 	 */
@@ -36,7 +29,6 @@ class Assets implements Hookable {
 	 * @return void
 	 */
 	public function init(): void {
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin' ) );
 		add_action( 'wp_enqueue_media', array( $this, 'enqueue_media_replace' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_media_replace_on_screens' ) );
 	}
@@ -73,34 +65,7 @@ class Assets implements Hookable {
 		}
 	}
 
-	/**
-	 * Enqueues the admin entry on the plugin's own screens only.
-	 *
-	 * @return void
-	 */
-	public function enqueue_admin(): void {
-		$screen = get_current_screen();
 
-		if ( ! $screen instanceof \WP_Screen || ! in_array( $screen->id, self::get_admin_screen_ids(), true ) ) {
-			return;
-		}
-
-		if ( $this->register_entry( 'admin', self::ADMIN_HANDLE ) ) {
-			wp_enqueue_script( self::ADMIN_HANDLE );
-			wp_enqueue_style( self::ADMIN_HANDLE );
-		}
-	}
-
-	/**
-	 * Admin screen IDs that load the admin entry.
-	 *
-	 * @return string[]
-	 */
-	private static function get_admin_screen_ids(): array {
-		return array(
-			'settings_page_' . SettingsModel::MENU_SLUG,
-		);
-	}
 
 	/**
 	 * Registers the script and style of one build entry under the same handle.

@@ -2,10 +2,8 @@
 /**
  * Removes plugin data on uninstall.
  *
- * Runs without the plugin autoloader, so the option name is a literal
- * (SettingsModel::OPTION_NAME). All settings share this one option, so new
- * settings need no change here. On multisite the data is removed from every
- * site in the network.
+ * Runs without the plugin autoloader, so names are literals. On multisite the
+ * data is removed from every site in the network.
  *
  * @package modern-image-format-replacer
  */
@@ -17,7 +15,6 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 $modern_image_format_replacer_delete_data = static function (): void {
-	delete_option( 'modern_image_format_replacer_settings' );
 	delete_transient( 'modern_image_format_replacer_latest_release' );
 };
 

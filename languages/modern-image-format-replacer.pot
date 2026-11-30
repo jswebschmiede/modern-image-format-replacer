@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T13:31:49+00:00\n"
+"POT-Creation-Date: 2026-11-30T13:37:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: modern-image-format-replacer\n"
@@ -56,22 +56,6 @@ msgstr ""
 msgid "No file was uploaded."
 msgstr ""
 
-#: src/Controllers/SettingsController.php:50
-#: src/Controllers/SettingsController.php:51
-msgid "modern-image-format-replacer"
-msgstr ""
-
-#: src/Controllers/SettingsController.php:81
-#: src/Controllers/SettingsController.php:153
-msgid "Settings"
-msgstr ""
-
-#. translators: %s: Setting key.
-#: src/Models/SettingsModel.php:76
-#, php-format
-msgid "Unknown setting \"%s\"."
-msgstr ""
-
 #: src/Services/ImageReplacer.php:47
 msgid "The attachment has no file."
 msgstr ""
@@ -86,10 +70,6 @@ msgstr ""
 
 #: src/Services/ImageReplacer.php:98
 msgid "The image sizes could not be generated."
-msgstr ""
-
-#: build/admin.js:1
-msgid "You have unsaved changes."
 msgstr ""
 
 #: build/media-replace.js:1

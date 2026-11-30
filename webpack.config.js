@@ -11,7 +11,6 @@ const path = require( 'path' );
 module.exports = {
 	...defaultConfig,
 	entry: {
-		admin: path.resolve( __dirname, 'assets/js/admin.js' ),
 		'media-replace': path.resolve( __dirname, 'assets/js/media-replace.js' ),
 	},
 	output: {

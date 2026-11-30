@@ -4,7 +4,7 @@ WordPress plugin template (PHP 8.3, WP 7.0+). `bin/setup.php` turns it into a ne
 
 ## Read first
 
-- Settings (adding, reading, sanitizing fields, new field types): `docs/settings.md`.
+- How webp-uploads stores images, and how replacing a file and updating content URLs works: `docs/webp-uploads-analysis.md`.
 
 ## Tokens
 
@@ -22,7 +22,7 @@ WordPress plugin template (PHP 8.3, WP 7.0+). `bin/setup.php` turns it into a ne
 
 - WPCS `WordPress-Core`: long `array()`, spaces inside parentheses, first-class callables as `foo( ... )` (Rector writes `foo(...)`; phpcs rejects it).
 - Services implement `Hookable`; `init()` only adds hooks. Register them in `Plugin::get_services()`, admin-only ones in the `is_admin()` branch.
-- Views escape late; controllers sanitize input on read (`wp_unslash()` first). State-changing requests check nonce and capability.
+- Output is escaped late; controllers sanitize input on read (`wp_unslash()` first). State-changing requests check nonce and capability.
 - `uninstall.php` and `bin/playground-demo.php` run without the plugin loaded: option names are literals there. Keep them in sync with the class constants.
 - Code, comments and UI strings in English. German lives in `languages/modern-image-format-replacer-de_DE.po`.
 - In wp-admin, core's unlayered CSS beats the layered Tailwind utilities: use the important modifier (`mifr:mt-4!`) when a utility has no effect there.
@@ -38,4 +38,4 @@ WordPress plugin template (PHP 8.3, WP 7.0+). `bin/setup.php` turns it into a ne
     npx @wp-playground/cli@latest php --auto-mount --php=8.3 --mount=<script-dir>:/tests \
       --define-bool WP_DEBUG true --define-bool WP_DEBUG_LOG true -- /tests/<script>.php
     ```
-    The script starts with `require '/wordpress/wp-load.php';`. `composer playground` serves the site and opens the settings page.
+    The script starts with `require '/wordpress/wp-load.php';`. `composer playground` serves the site and opens the media library.

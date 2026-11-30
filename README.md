@@ -12,12 +12,10 @@ Replaces the file of an image in the media library while keeping the attachment 
 
 ```
 modern-image-format-replacer.php      Plugin header, constants, autoloader check, bootstrap
-uninstall.php               Removes the settings option (multisite aware)
-src/Common/                 Infrastructure: Plugin (service list), Hookable, View, Assets, Updater
+uninstall.php               Removes the update check cache (multisite aware)
+src/Common/                 Infrastructure: Plugin (service list), Hookable, Assets, Updater
 src/Controllers/            Hook wiring and request handling
-src/Models/                 Data access and sanitizing
 src/Services/               Domain logic without hooks (ImageReplacer, ContentUrlUpdater)
-views/                      Templates; escape everything you output here
 assets/js, assets/css       Sources for the wp-scripts build
 build/                      Compiled assets (generated, not committed)
 languages/                  .pot, .po; .mo/.json/.l10n.php are generated
@@ -31,21 +29,16 @@ Classes live under `Jswebforge\ModernImageFormatReplacer\` (Composer PSR-4 from 
 
 ## Included examples
 
-| Module         | Class                                                     | What it shows                                                                                                              |
-| -------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Settings page  | `SettingsController`, `SettingsModel`                     | Settings API page under **Settings → modern-image-format-replacer**; all fields stored in one option, defined in one array |
-| GitHub updates | `Updater`                                                 | Offers new versions from GitHub releases via the `Update URI` header                                                       |
-| Replace file   | `ReplaceController`, `ImageReplacer`, `ContentUrlUpdater` | REST route and service behind the "Replace file" button (`assets/js/media-replace.js`); see docs/webp-uploads-analysis.md  |
+| Module         | Class                                                     | What it shows                                                                                                             |
+| -------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| GitHub updates | `Updater`                                                 | Offers new versions from GitHub releases via the `Update URI` header                                                      |
+| Replace file   | `ReplaceController`, `ImageReplacer`, `ContentUrlUpdater` | REST route and service behind the "Replace file" button (`assets/js/media-replace.js`); see docs/webp-uploads-analysis.md |
 
-Delete what you don't need: remove the class, its entry in `Plugin::get_services()` and its views.
-
-### Add a setting
-
-Add one array entry to `SettingsModel::get_fields()` and read it with `SettingsModel::get( 'key' )`. Field types: `text`, `textarea`, `select`, `radio`, `checkbox`, `checkbox-list`. See [docs/settings.md](docs/settings.md) for all keys, examples, custom sanitizing and new field types.
+Delete what you don't need: remove the class and its entry in `Plugin::get_services()`.
 
 ## Local test site
 
-`composer playground` starts WordPress Playground with this directory mounted as the plugin. `blueprint.json` turns on `WP_DEBUG` and `WP_DEBUG_LOG`, runs `bin/playground-demo.php` to activate the plugin, and opens **Settings → modern-image-format-replacer**.
+`composer playground` starts WordPress Playground with this directory mounted as the plugin. `blueprint.json` turns on `WP_DEBUG` and `WP_DEBUG_LOG`, runs `bin/playground-demo.php` to activate the plugin, and opens **Media → Library**. The plugin has no settings page.
 
 Playground keeps the site between starts; the demo script returns once the plugin is active. To start from scratch:
 
@@ -59,15 +52,15 @@ For scripted checks against a fresh site with Modern Image Formats active, use `
 
 - Every PHP file starts with a file docblock, `declare( strict_types=1 );` and `\defined( 'ABSPATH' ) || exit;`.
 - Services implement `Hookable`; `init()` only registers hooks. Add new services in `Plugin::get_services()`, admin-only services inside the `is_admin()` branch.
-- Templates are rendered with `View::display( 'name', $data )` or `View::render()`. Templates escape late (`esc_html`, `esc_attr`, `esc_url`).
+- Output is escaped late (`esc_html`, `esc_attr`, `esc_url`).
 - Input is read with `wp_unslash()` and sanitized immediately; state-changing requests check a nonce and a capability.
 - WordPress Coding Standards (`WordPress-Core`), long array syntax, typed class constants.
 
 ## Assets and Tailwind
 
-`webpack.config.js` defines the `admin` entry. It produces `build/admin.js`, `.css`, `-rtl.css` and `.asset.php`. `src/Common/Assets.php` registers it and loads it only on the plugin's screens. The plugin has no frontend assets.
+`webpack.config.js` defines the `media-replace` entry. It produces `build/media-replace.js`, `.css`, `-rtl.css` and `.asset.php`. `src/Common/Assets.php` loads it wherever media is managed: media modal, media library (grid and list) and the attachment edit screen. The plugin has no frontend assets.
 
-Tailwind CSS 4 runs through PostCSS (`postcss.config.js`). Preflight is disabled so theme and wp-admin base styles stay untouched, and all utilities use a prefix, e.g. `mifr:flex`, `mifr:hover:underline`, `mifr:sm:grid-cols-2`. Only `views/`, `src/` and `assets/js/` are scanned for class names. wp-admin CSS is not layered and wins over layered utilities; use the important modifier (`mifr:mt-4!`) where needed.
+Tailwind CSS 4 runs through PostCSS (`postcss.config.js`). Preflight is disabled so theme and wp-admin base styles stay untouched, and all utilities use a prefix, e.g. `mifr:flex`, `mifr:hover:underline`, `mifr:sm:grid-cols-2`. Each entry's CSS file names the files scanned for class names with `@source`. wp-admin CSS is not layered and wins over layered utilities; use the important modifier (`mifr:mt-4!`) where needed.
 
 ## Translations
 
@@ -90,7 +83,7 @@ JavaScript strings are extracted from `build/`, so the JSON files match the scri
 | `composer php:lint`         | PHPCS with WPCS and PHPCompatibility                                               |
 | `composer php:lint:autofix` | PHPCBF                                                                             |
 | `composer php:rector`       | Rector dry run (PHP 8.3 set)                                                       |
-| `composer playground`       | Local WordPress Playground with the plugin and `WP_DEBUG`; opens the settings page |
+| `composer playground`       | Local WordPress Playground with the plugin and `WP_DEBUG`; opens the media library |
 | `composer production`       | Lint, build, compile translations, package `dist/*.zip`                            |
 
 ## Releases and updates

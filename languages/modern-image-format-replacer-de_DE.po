@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-11T15:13:13+00:00\n"
-"PO-Revision-Date: 2026-11-30T13:31:49+00:00\n"
+"PO-Revision-Date: 2026-11-30T13:37:45+00:00\n"
 "Language: de_DE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
@@ -56,22 +56,6 @@ msgstr "Der Anhang ist kein Bild."
 msgid "No file was uploaded."
 msgstr "Es wurde keine Datei hochgeladen."
 
-#: src/Controllers/SettingsController.php:50
-#: src/Controllers/SettingsController.php:51
-msgid "modern-image-format-replacer"
-msgstr "modern-image-format-replacer"
-
-#: src/Controllers/SettingsController.php:81
-#: src/Controllers/SettingsController.php:153
-msgid "Settings"
-msgstr "Einstellungen"
-
-#. translators: %s: Setting key.
-#: src/Models/SettingsModel.php:76
-#, php-format
-msgid "Unknown setting \"%s\"."
-msgstr "Unbekannte Einstellung „%s“."
-
 #: src/Services/ImageReplacer.php:47
 msgid "The attachment has no file."
 msgstr "Der Anhang hat keine Datei."
@@ -87,10 +71,6 @@ msgstr "Die neue Datei konnte nicht an ihren Platz verschoben werden."
 #: src/Services/ImageReplacer.php:98
 msgid "The image sizes could not be generated."
 msgstr "Die Bildgrößen konnten nicht erzeugt werden."
-
-#: build/admin.js:1
-msgid "You have unsaved changes."
-msgstr "Du hast ungespeicherte Änderungen."
 
 #: build/media-replace.js:1
 #: build/media-replace.js:3
