@@ -16,10 +16,12 @@ Downloads are cached in `tests/playground/.cache/` (git-ignored). Extra options 
 
 ## Scripts
 
-| Script                   | Checks                                                                                                                   |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `upload-layout.php`      | How `webp-uploads` stores a fresh upload (default mode, big image, fallback mode). Fails if an update changes the layout |
-| `replace-strategies.php` | Overwrite in place (printed for reference) versus delete and rebuild (must leave no orphans)                             |
+| Script                   | Checks                                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `upload-layout.php`      | How `webp-uploads` stores a fresh upload (default mode, big image, fallback mode). Fails if an update changes the layout  |
+| `replace-strategies.php` | Overwrite in place (printed for reference) versus delete and rebuild (must leave no orphans)                              |
+| `replace-service.php`    | The plugin's `ImageReplacer` (names, format change, size change, fallback mode, invalid file) and the REST route's guards |
+| `content-urls.php`       | `ContentUrlUpdater` after a replacement with the same, another and a smaller aspect ratio/size, in both modes             |
 
 Output: per attachment the post fields, metadata and every file on disk with its real MIME type. `*` marks files no metadata entry refers to. Checks print `PASS`/`FAIL`, the last line is `RESULT: …`.
 

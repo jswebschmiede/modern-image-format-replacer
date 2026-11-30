@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace Jswebforge\ModernImageFormatReplacer\Common;
 
+use Jswebforge\ModernImageFormatReplacer\Controllers\ReplaceController;
 use Jswebforge\ModernImageFormatReplacer\Controllers\SettingsController;
 
 \defined( 'ABSPATH' ) || exit;
@@ -89,6 +90,15 @@ class Plugin {
 	}
 
 	/**
+	 * Whether Modern Image Formats (webp-uploads) is loaded. The replace feature depends on it.
+	 *
+	 * @return bool
+	 */
+	public static function is_webp_uploads_active(): bool {
+		return \defined( 'WEBP_UPLOADS_VERSION' );
+	}
+
+	/**
 	 * Returns the services for the current request.
 	 *
 	 * Add new services here. Admin-only services go into the is_admin() branch.
@@ -101,6 +111,11 @@ class Plugin {
 			new Updater(),
 			new Assets(),
 		);
+
+		// REST requests are not is_admin().
+		if ( self::is_webp_uploads_active() ) {
+			$services[] = new ReplaceController();
+		}
 
 		if ( is_admin() ) {
 			$services[] = new SettingsController();

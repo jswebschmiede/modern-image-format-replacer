@@ -17,6 +17,7 @@
 	},
 	"devDependencies": {
 		"@tailwindcss/postcss": "4.3.5",
+		"@wordpress/api-fetch": "^7.57.0",
 		"@wordpress/i18n": "^7.1.0",
 		"@wordpress/prettier-config": "^5.1.0",
 		"@wordpress/scripts": "37.1.0",

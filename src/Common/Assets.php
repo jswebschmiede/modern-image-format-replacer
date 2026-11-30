@@ -26,12 +26,33 @@ class Assets implements Hookable {
 	public const string ADMIN_HANDLE = 'modern-image-format-replacer-admin';
 
 	/**
+	 * Handle of the media modal script (replace button).
+	 */
+	public const string MEDIA_REPLACE_HANDLE = 'modern-image-format-replacer-media-replace';
+
+	/**
 	 * Registers asset hooks.
 	 *
 	 * @return void
 	 */
 	public function init(): void {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin' ) );
+		add_action( 'wp_enqueue_media', array( $this, 'enqueue_media_replace' ) );
+	}
+
+	/**
+	 * Enqueues the replace button wherever the media modal or the media library grid loads.
+	 *
+	 * @return void
+	 */
+	public function enqueue_media_replace(): void {
+		if ( ! Plugin::is_webp_uploads_active() || ! current_user_can( 'upload_files' ) ) {
+			return;
+		}
+
+		if ( $this->register_entry( 'media-replace', self::MEDIA_REPLACE_HANDLE, array( 'media-views' ) ) ) {
+			wp_enqueue_script( self::MEDIA_REPLACE_HANDLE );
+		}
 	}
 
 	/**
@@ -66,11 +87,12 @@ class Assets implements Hookable {
 	/**
 	 * Registers the script and style of one build entry under the same handle.
 	 *
-	 * @param string $entry  Entry name from webpack.config.js.
-	 * @param string $handle Script and style handle.
+	 * @param string   $entry              Entry name from webpack.config.js.
+	 * @param string   $handle             Script and style handle.
+	 * @param string[] $extra_dependencies Script handles the build cannot detect (globals like wp.media).
 	 * @return bool False when the entry has not been built yet.
 	 */
-	private function register_entry( string $entry, string $handle ): bool {
+	private function register_entry( string $entry, string $handle, array $extra_dependencies = array() ): bool {
 		$build_dir  = plugin_dir_path( MODERN_IMAGE_FORMAT_REPLACER_PLUGIN_FILE ) . 'build/';
 		$build_url  = plugin_dir_url( MODERN_IMAGE_FORMAT_REPLACER_PLUGIN_FILE ) . 'build/';
 		$asset_file = $build_dir . $entry . '.asset.php';
@@ -88,7 +110,7 @@ class Assets implements Hookable {
 			wp_register_script(
 				$handle,
 				$build_url . $entry . '.js',
-				$dependencies,
+				array_merge( $dependencies, $extra_dependencies ),
 				$version,
 				array(
 					'in_footer' => true,

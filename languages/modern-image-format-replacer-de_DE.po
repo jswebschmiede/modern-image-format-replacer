@@ -8,34 +8,53 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-11T15:13:13+00:00\n"
-"PO-Revision-Date: 2026-11-30T12:12:49+00:00\n"
+"PO-Revision-Date: 2026-11-30T13:20:15+00:00\n"
 "Language: de_DE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: modern-image-format-replacer\n"
 
 #. Plugin Name of the plugin
-#. Description of the plugin
 #: modern-image-format-replacer.php:3
+msgid "Modern Image Format Replacer"
+msgstr ""
+
+#. Description of the plugin
 #: modern-image-format-replacer.php:4
-#: src/Controllers/SettingsController.php:50
-#: src/Controllers/SettingsController.php:51
-msgid "modern-image-format-replacer"
-msgstr "modern-image-format-replacer"
+msgid "This plugin is a image replace plugin for the webp-uploads plugin."
+msgstr ""
 
 #. Author of the plugin
-#: modern-image-format-replacer.php:8
+#: modern-image-format-replacer.php:9
 msgid "jswebforge"
 msgstr ""
 
 #. Author URI of the plugin
-#: modern-image-format-replacer.php:9
+#: modern-image-format-replacer.php:10
 msgid "https://jswebforge.de"
 msgstr ""
 
-#: modern-image-format-replacer.php:50
+#: modern-image-format-replacer.php:51
 msgid "Run composer install in the plugin directory to generate the autoloader."
 msgstr "Führe composer install im Plugin-Verzeichnis aus, um den Autoloader zu erzeugen."
+
+#: src/Controllers/ReplaceController.php:89
+msgid "Sorry, you are not allowed to replace this file."
+msgstr "Du darfst diese Datei leider nicht ersetzen."
+
+#: src/Controllers/ReplaceController.php:106
+#: src/Services/ImageReplacer.php:41
+msgid "The attachment is not an image."
+msgstr "Der Anhang ist kein Bild."
+
+#: src/Controllers/ReplaceController.php:116
+msgid "No file was uploaded."
+msgstr "Es wurde keine Datei hochgeladen."
+
+#: src/Controllers/SettingsController.php:50
+#: src/Controllers/SettingsController.php:51
+msgid "modern-image-format-replacer"
+msgstr "modern-image-format-replacer"
 
 #: src/Controllers/SettingsController.php:81
 #: src/Controllers/SettingsController.php:153
@@ -48,6 +67,48 @@ msgstr "Einstellungen"
 msgid "Unknown setting \"%s\"."
 msgstr "Unbekannte Einstellung „%s“."
 
+#: src/Services/ImageReplacer.php:47
+msgid "The attachment has no file."
+msgstr "Der Anhang hat keine Datei."
+
+#: src/Services/ImageReplacer.php:53
+msgid "The new file must be a JPEG, PNG, GIF, WebP or AVIF image."
+msgstr "Die neue Datei muss ein JPEG-, PNG-, GIF-, WebP- oder AVIF-Bild sein."
+
+#: src/Services/ImageReplacer.php:73
+msgid "The new file could not be moved into place."
+msgstr "Die neue Datei konnte nicht an ihren Platz verschoben werden."
+
+#: src/Services/ImageReplacer.php:98
+msgid "The image sizes could not be generated."
+msgstr "Die Bildgrößen konnten nicht erzeugt werden."
+
 #: build/admin.js:1
 msgid "You have unsaved changes."
 msgstr "Du hast ungespeicherte Änderungen."
+
+#: build/media-replace.js:1
+msgid "Replace file"
+msgstr "Datei ersetzen"
+
+#. translators: 1: current file name, 2: name of the selected file.
+#: build/media-replace.js:2
+#, js-format
+msgid "Replace \"%1$s\" with \"%2$s\"? The current file and all its sizes will be deleted. The attachment keeps its ID, title and file name. Links in posts are updated to the new sizes."
+msgstr "„%1$s“ durch „%2$s“ ersetzen? Die aktuelle Datei und alle ihre Größen werden gelöscht. Der Anhang behält ID, Titel und Dateinamen. Links in Beiträgen werden auf die neuen Größen umgestellt."
+
+#: build/media-replace.js:2
+msgid "Replacing…"
+msgstr "Wird ersetzt …"
+
+#. translators: %d: number of posts whose image links were updated.
+#: build/media-replace.js:3
+#, js-format
+msgid "File replaced. Links updated in %d post."
+msgid_plural "File replaced. Links updated in %d posts."
+msgstr[0] "Datei ersetzt. Links in %d Beitrag aktualisiert."
+msgstr[1] "Datei ersetzt. Links in %d Beiträgen aktualisiert."
+
+#: build/media-replace.js:3
+msgid "The file could not be replaced."
+msgstr "Die Datei konnte nicht ersetzt werden."

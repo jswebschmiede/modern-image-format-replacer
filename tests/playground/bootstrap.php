@@ -81,6 +81,22 @@ function make_jpeg( string $name, int $width, int $height, int $seed = 7 ): stri
 }
 
 /**
+ * Creates a striped PNG in the temp directory.
+ *
+ * @param string $name   File name.
+ * @param int    $width  Width in pixels.
+ * @param int    $height Height in pixels.
+ * @return string Absolute path.
+ */
+function make_png( string $name, int $width, int $height ): string {
+	$image = imagecreatefromjpeg( make_jpeg( $name . '.tmp.jpg', $width, $height, 29 ) );
+	$path  = get_temp_dir() . $name;
+	imagepng( $image, $path );
+	wp_delete_file( get_temp_dir() . $name . '.tmp.jpg' );
+	return $path;
+}
+
+/**
  * Uploads a file the way the media library does (server side).
  *
  * @param string $path Absolute path; the file is moved into uploads.

@@ -172,6 +172,18 @@ Option B still needs decisions for phase 2:
 4. **Cleanup of old files**: call `webp_uploads_remove_sources_files()` (plugin internal, reads `sources` from the **current** metadata, so it must run before the metadata is replaced) or walk `sources` ourselves.
 5. **UI location**: "Replace file" in the media modal / attachment edit screen (all uses of the attachment change) versus the block editor's own "Replace" in the image block (core already swaps the attachment for one block). The request reads like the first.
 
+### First implementation (phase 2)
+
+Option B is implemented in `src/Services/ImageReplacer.php`, reached through `POST /modern-image-format-replacer/v1/attachments/{id}/replace` (`src/Controllers/ReplaceController.php`) and a "Replace file" button in the attachment details (`assets/js/media-replace.js`). Decisions taken for the decision points listed above:
+
+1. **File name**: kept. The new file is stored as `{old base name}.{extension of the new file}`, where the base name comes from `original_image` (or the attached file) without `-scaled`, `-rotated` and `-e{13 digits}`. If another attachment owns that name, `wp_unique_filename()` adds a suffix.
+2. **Content update**: `src/Services/ContentUrlUpdater.php` maps every old file (full, original, each sub-size, each `sources` file) to the new file of the same size. A size the new image no longer has maps to the full size. It rewrites `post_content` of every post type except revisions. That covers `img` `src`, media file links and URLs in block attributes such as the cover block's `url`. In `<img>` tags, `width` and `height` are updated only when they equal the old file's dimensions. The update writes the posts table directly: no revision, no new modified date, no KSES on other authors' content. Not covered: post meta (page builders), options and widgets, JSON with escaped slashes, revisions.
+3. **Format change**: allowed for JPEG, PNG, GIF, WebP and AVIF. `post_mime_type` follows the new file. In default mode the public URL keeps its modern extension.
+4. **Cleanup**: `webp_uploads_remove_sources_files()` before `wp_delete_attachment_files()`.
+5. **UI**: media modal sidebar and the media library's two-column details. The attachment edit screen and the list view are not covered yet.
+
+Runtime checks are in `tests/playground/replace-service.php` and `tests/playground/content-urls.php`. The HTTP upload path (`wp_handle_upload()`) was checked once by hand with curl against a Playground server.
+
 ## Open questions
 
 - Which replace plugin was tried, and what exactly failed? Its repository would confirm or refute the causes listed above.

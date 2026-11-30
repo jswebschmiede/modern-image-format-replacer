@@ -1,6 +1,6 @@
 # modern-image-format-replacer
 
-modern-image-format-replacer
+Replaces the file of an image in the media library while keeping the attachment (ID, title, alt text, date, file name). Requires **Modern Image Formats** (`webp-uploads`) and lets it rebuild its WebP/AVIF files. Links in post content are updated to the new sizes. Use "Replace file" in the attachment details of the media library or the media modal.
 
 ## Requirements
 
@@ -16,6 +16,7 @@ uninstall.php               Removes the settings option (multisite aware)
 src/Common/                 Infrastructure: Plugin (service list), Hookable, View, Assets, Updater
 src/Controllers/            Hook wiring and request handling
 src/Models/                 Data access and sanitizing
+src/Services/               Domain logic without hooks (ImageReplacer, ContentUrlUpdater)
 views/                      Templates; escape everything you output here
 assets/js, assets/css       Sources for the wp-scripts build
 build/                      Compiled assets (generated, not committed)
@@ -30,10 +31,11 @@ Classes live under `Jswebforge\ModernImageFormatReplacer\` (Composer PSR-4 from 
 
 ## Included examples
 
-| Module         | Class                                 | What it shows                                                                                                              |
-| -------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Settings page  | `SettingsController`, `SettingsModel` | Settings API page under **Settings → modern-image-format-replacer**; all fields stored in one option, defined in one array |
-| GitHub updates | `Updater`                             | Offers new versions from GitHub releases via the `Update URI` header                                                       |
+| Module         | Class                                                     | What it shows                                                                                                              |
+| -------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Settings page  | `SettingsController`, `SettingsModel`                     | Settings API page under **Settings → modern-image-format-replacer**; all fields stored in one option, defined in one array |
+| GitHub updates | `Updater`                                                 | Offers new versions from GitHub releases via the `Update URI` header                                                       |
+| Replace file   | `ReplaceController`, `ImageReplacer`, `ContentUrlUpdater` | REST route and service behind the "Replace file" button (`assets/js/media-replace.js`); see docs/webp-uploads-analysis.md  |
 
 Delete what you don't need: remove the class, its entry in `Plugin::get_services()` and its views.
 
