@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 name="modern-image-format-replacer"
+		 xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/squizlabs/PHP_CodeSniffer/master/phpcs.xsd">
+	<description>Coding standards for the modern-image-format-replacer WordPress plugin.</description>
+
+	<arg value="ps" />
+	<arg name="colors" />
+	<arg name="parallel"
+		 value="8" />
+
+	<!-- PHP files only. JavaScript and CSS are linted by wp-scripts. -->
+	<arg name="extensions"
+		 value="php" />
+
+	<file>.</file>
+
+	<exclude-pattern>vendor/*</exclude-pattern>
+	<exclude-pattern>node_modules/*</exclude-pattern>
+	<exclude-pattern>build/*</exclude-pattern>
+	<exclude-pattern>dist/*</exclude-pattern>
+	<exclude-pattern>tests/*</exclude-pattern>
+	<exclude-pattern>bin/*</exclude-pattern>
+	<exclude-pattern>languages/*.l10n.php</exclude-pattern>
+
+	<!-- Minimum supported versions. -->
+	<config name="testVersion"
+			value="8.3-" />
+	<config name="minimum_wp_version"
+			value="7.0" />
+
+	<rule ref="PHPCompatibilityWP" />
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain"
+					  type="array">
+				<element value="modern-image-format-replacer" />
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress-Core">
+		<exclude name="WordPress.Files.FileName" />
+	</rule>
+
+	<rule ref="Squiz.Commenting.FunctionComment.Missing" />
+
+	<!-- Typed properties and parameters make @var comments redundant. -->
+	<rule ref="Squiz.Commenting.VariableComment.MissingVar">
+		<exclude-pattern>*</exclude-pattern>
+	</rule>
+
+	<!-- WordPress hooks often require unused parameters in their signature. -->
+	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed">
+		<exclude-pattern>*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter.Found">
+		<exclude-pattern>*</exclude-pattern>
+	</rule>
+
+	<!-- Short ternaries are acceptable in modern PHP. -->
+	<rule ref="Universal.Operators.DisallowShortTernary.Found">
+		<exclude-pattern>*</exclude-pattern>
+	</rule>
+
+	<!-- Reduce false positives with typed exceptions and IDE analysis. -->
+	<rule ref="Squiz.Commenting.FunctionCommentThrowTag.WrongNumber">
+		<exclude-pattern>*</exclude-pattern>
+	</rule>
+</ruleset>

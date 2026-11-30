@@ -1,0 +1,26 @@
+{
+	"name": "modern-image-format-replacer",
+	"version": "0.1.0",
+	"private": true,
+	"description": "modern-image-format-replacer",
+	"license": "GPL-2.0-or-later",
+	"packageManager": "pnpm@10.11.0",
+	"engines": {
+		"node": ">=20.18"
+	},
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js assets/js",
+		"lint:css": "wp-scripts lint-style \"assets/css/**/*.css\"",
+		"format": "wp-scripts format assets"
+	},
+	"devDependencies": {
+		"@tailwindcss/postcss": "4.3.5",
+		"@wordpress/i18n": "^7.1.0",
+		"@wordpress/prettier-config": "^5.1.0",
+		"@wordpress/scripts": "37.1.0",
+		"@wordpress/stylelint-config": "^27.1.0",
+		"tailwindcss": "4.3.5"
+	}
+}
