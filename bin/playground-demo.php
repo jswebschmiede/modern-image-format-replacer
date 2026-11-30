@@ -17,14 +17,11 @@ if ( get_page_by_path( 'modern-image-format-replacer-demo' ) instanceof WP_Post 
 	return;
 }
 
-// The plugin may not be loaded yet, so names are literals (see PostTypeController and SettingsModel).
-$modern_image_format_replacer_post_type = 'mifr_example';
-$modern_image_format_replacer_taxonomy  = 'mifr_example_type';
+// The plugin may not be loaded yet, so the option name is a literal (see SettingsModel).
+$modern_image_format_replacer_plugin = 'modern-image-format-replacer/modern-image-format-replacer.php';
 
-// On the first start the plugin is mounted but not active yet. Activating it runs
-// Lifecycle::activate(), which registers the post type, taxonomy and meta.
-if ( ! post_type_exists( $modern_image_format_replacer_post_type ) ) {
-	$modern_image_format_replacer_activated = activate_plugin( 'modern-image-format-replacer/modern-image-format-replacer.php' );
+if ( ! in_array( $modern_image_format_replacer_plugin, (array) get_option( 'active_plugins', array() ), true ) ) {
+	$modern_image_format_replacer_activated = activate_plugin( $modern_image_format_replacer_plugin );
 
 	if ( is_wp_error( $modern_image_format_replacer_activated ) ) {
 		throw new RuntimeException( esc_html( $modern_image_format_replacer_activated->get_error_message() ) );
@@ -39,19 +36,14 @@ update_option(
 		'layout'     => 'grid',
 		'order'      => 'date',
 		'show_date'  => true,
-		'post_types' => array( 'post', $modern_image_format_replacer_post_type ),
+		'post_types' => array( 'post' ),
 	)
 );
-
-$modern_image_format_replacer_term = term_exists( 'Demo', $modern_image_format_replacer_taxonomy );
-if ( ! is_array( $modern_image_format_replacer_term ) ) {
-	$modern_image_format_replacer_term = wp_insert_term( 'Demo', $modern_image_format_replacer_taxonomy );
-}
 
 foreach ( array( 'First example', 'Second example', 'Third example' ) as $modern_image_format_replacer_index => $modern_image_format_replacer_title ) {
 	$modern_image_format_replacer_post_id = wp_insert_post(
 		array(
-			'post_type'    => $modern_image_format_replacer_post_type,
+			'post_type'    => 'post',
 			'post_title'   => $modern_image_format_replacer_title,
 			'post_content' => 'Example entry created for the Playground demo.',
 			'post_status'  => 'publish',
@@ -62,14 +54,6 @@ foreach ( array( 'First example', 'Second example', 'Third example' ) as $modern
 
 	if ( is_wp_error( $modern_image_format_replacer_post_id ) ) {
 		throw new RuntimeException( esc_html( $modern_image_format_replacer_post_id->get_error_message() ) );
-	}
-
-	if ( is_array( $modern_image_format_replacer_term ) ) {
-		wp_set_object_terms( $modern_image_format_replacer_post_id, (int) $modern_image_format_replacer_term['term_id'], $modern_image_format_replacer_taxonomy );
-	}
-
-	if ( 0 === $modern_image_format_replacer_index ) {
-		update_post_meta( $modern_image_format_replacer_post_id, '_modern_image_format_replacer_featured', true );
 	}
 }
 
@@ -82,5 +66,3 @@ wp_insert_post(
 		'post_status'  => 'publish',
 	)
 );
-
-flush_rewrite_rules();

@@ -8,23 +8,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-11T15:13:13+00:00\n"
-"PO-Revision-Date: 2026-11-11T15:50:34+00:00\n"
+"PO-Revision-Date: 2026-11-30T12:07:40+00:00\n"
 "Language: de_DE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: modern-image-format-replacer\n"
 
 #. Plugin Name of the plugin
+#. Description of the plugin
 #: modern-image-format-replacer.php:3
+#: modern-image-format-replacer.php:4
 #: src/Controllers/SettingsController.php:50
 #: src/Controllers/SettingsController.php:51
 msgid "modern-image-format-replacer"
 msgstr "modern-image-format-replacer"
-
-#. Description of the plugin
-#: modern-image-format-replacer.php:4
-msgid "modern-image-format-replacer"
-msgstr "Ausgangsbasis für WordPress-Plugins"
 
 #. Author of the plugin
 #: modern-image-format-replacer.php:8
@@ -36,79 +33,9 @@ msgstr ""
 msgid "https://jswebforge.de"
 msgstr ""
 
-#: modern-image-format-replacer.php:51
+#: modern-image-format-replacer.php:50
 msgid "Run composer install in the plugin directory to generate the autoloader."
 msgstr "Führe composer install im Plugin-Verzeichnis aus, um den Autoloader zu erzeugen."
-
-#: src/Controllers/PostTypeController.php:62
-msgctxt "post type general name"
-msgid "Examples"
-msgstr "Beispiele"
-
-#: src/Controllers/PostTypeController.php:63
-msgctxt "post type singular name"
-msgid "Example"
-msgstr "Beispiel"
-
-#: src/Controllers/PostTypeController.php:64
-msgid "Add New Example"
-msgstr "Neues Beispiel hinzufügen"
-
-#: src/Controllers/PostTypeController.php:65
-msgid "Edit Example"
-msgstr "Beispiel bearbeiten"
-
-#: src/Controllers/PostTypeController.php:66
-msgid "New Example"
-msgstr "Neues Beispiel"
-
-#: src/Controllers/PostTypeController.php:67
-msgid "View Example"
-msgstr "Beispiel ansehen"
-
-#: src/Controllers/PostTypeController.php:68
-msgid "Search Examples"
-msgstr "Beispiele durchsuchen"
-
-#: src/Controllers/PostTypeController.php:69
-msgid "No examples found."
-msgstr "Keine Beispiele gefunden."
-
-#: src/Controllers/PostTypeController.php:70
-msgid "No examples found in Trash."
-msgstr "Keine Beispiele im Papierkorb gefunden."
-
-#: src/Controllers/PostTypeController.php:71
-msgid "All Examples"
-msgstr "Alle Beispiele"
-
-#: src/Controllers/PostTypeController.php:88
-msgctxt "taxonomy general name"
-msgid "Example Types"
-msgstr "Beispieltypen"
-
-#: src/Controllers/PostTypeController.php:89
-msgctxt "taxonomy singular name"
-msgid "Example Type"
-msgstr "Beispieltyp"
-
-#: src/Controllers/PostTypeController.php:90
-msgid "All Example Types"
-msgstr "Alle Beispieltypen"
-
-#: src/Controllers/PostTypeController.php:91
-msgid "Edit Example Type"
-msgstr "Beispieltyp bearbeiten"
-
-#: src/Controllers/PostTypeController.php:92
-msgid "Add New Example Type"
-msgstr "Neuen Beispieltyp hinzufügen"
-
-#: src/Controllers/PostTypeController.php:139
-#: src/Controllers/PostTypeController.php:161
-#: views/shortcode.php:49
-msgid "Featured"
-msgstr "Hervorgehoben"
 
 #: src/Controllers/SettingsController.php:75
 msgid "Shortcode"
@@ -120,49 +47,9 @@ msgstr "Shortcode"
 msgid "These settings control the output of the %s shortcode."
 msgstr "Diese Einstellungen steuern die Ausgabe des Shortcodes %s."
 
-#: src/Controllers/SettingsController.php:160
+#: src/Controllers/SettingsController.php:162
 msgid "Settings"
 msgstr "Einstellungen"
-
-#. translators: %s: Post title.
-#: src/Controllers/ToggleController.php:97
-#, php-format
-msgid "Remove “%s” from featured"
-msgstr "„%s“ nicht mehr hervorheben"
-
-#. translators: %s: Post title.
-#: src/Controllers/ToggleController.php:99
-#, php-format
-msgid "Mark “%s” as featured"
-msgstr "„%s“ hervorheben"
-
-#: src/Controllers/ToggleController.php:101
-msgid "Unfeature"
-msgstr "Nicht mehr hervorheben"
-
-#: src/Controllers/ToggleController.php:101
-msgid "Feature"
-msgstr "Hervorheben"
-
-#: src/Controllers/ToggleController.php:120
-msgid "The requested content was not found."
-msgstr "Der angeforderte Inhalt wurde nicht gefunden."
-
-#: src/Controllers/ToggleController.php:124
-msgid "You are not allowed to change this content."
-msgstr "Du darfst diesen Inhalt nicht ändern."
-
-#. translators: %s: Post title.
-#: src/Controllers/ToggleController.php:166
-#, php-format
-msgid "“%s” is now featured."
-msgstr "„%s“ ist jetzt hervorgehoben."
-
-#. translators: %s: Post title.
-#: src/Controllers/ToggleController.php:168
-#, php-format
-msgid "“%s” is no longer featured."
-msgstr "„%s“ ist nicht mehr hervorgehoben."
 
 #: src/Models/SettingsModel.php:59
 msgid "Greeting"

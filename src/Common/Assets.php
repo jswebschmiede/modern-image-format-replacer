@@ -9,7 +9,6 @@ declare( strict_types=1 );
 
 namespace Jswebforge\ModernImageFormatReplacer\Common;
 
-use Jswebforge\ModernImageFormatReplacer\Controllers\PostTypeController;
 use Jswebforge\ModernImageFormatReplacer\Models\SettingsModel;
 
 \defined( 'ABSPATH' ) || exit;
@@ -86,8 +85,6 @@ class Assets implements Hookable {
 	private static function get_admin_screen_ids(): array {
 		return array(
 			'settings_page_' . SettingsModel::MENU_SLUG,
-			PostTypeController::POST_TYPE,
-			'edit-' . PostTypeController::POST_TYPE,
 		);
 	}
 

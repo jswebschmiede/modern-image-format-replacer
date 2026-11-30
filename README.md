@@ -13,7 +13,7 @@ modern-image-format-replacer
 ```
 modern-image-format-replacer.php      Plugin header, constants, autoloader check, bootstrap
 uninstall.php               Removes the settings option (multisite aware)
-src/Common/                 Infrastructure: Plugin (service list), Hookable, View, Assets, Updater, Lifecycle
+src/Common/                 Infrastructure: Plugin (service list), Hookable, View, Assets, Updater
 src/Controllers/            Hook wiring and request handling
 src/Models/                 Data access and sanitizing
 views/                      Templates; escape everything you output here
@@ -29,14 +29,11 @@ Classes live under `Jswebforge\ModernImageFormatReplacer\` (Composer PSR-4 from 
 
 ## Included examples
 
-| Module                    | Class                                 | What it shows                                                                                                    |
-| ------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Settings page             | `SettingsController`, `SettingsModel` | Settings API page under **Settings → modern-image-format-replacer**; all fields stored in one option, defined in one array |
-| Custom post type          | `PostTypeController`                  | Post type `mifr_example`, taxonomy `mifr_example_type`, registered meta, list column, taxonomy filter                |
-| Admin action              | `ToggleController`                    | Nonce-protected row action (`admin.php?action=…`) that toggles a meta flag, with notice and redirect             |
-| Shortcode                 | `ShortcodeController`                 | `[modern_image_format_replacer count="5"]` renders a view and enqueues the frontend assets on demand                       |
-| GitHub updates            | `Updater`                             | Offers new versions from GitHub releases via the `Update URI` header                                             |
-| Activation / deactivation | `Lifecycle`                           | Registers the post type before flushing rewrite rules                                                            |
+| Module         | Class                                 | What it shows                                                                                                              |
+| -------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Settings page  | `SettingsController`, `SettingsModel` | Settings API page under **Settings → modern-image-format-replacer**; all fields stored in one option, defined in one array |
+| Shortcode      | `ShortcodeController`                 | `[modern_image_format_replacer count="5"]` renders a view and enqueues the frontend assets on demand                       |
+| GitHub updates | `Updater`                             | Offers new versions from GitHub releases via the `Update URI` header                                                       |
 
 Delete what you don't need: remove the class, its entry in `Plugin::get_services()` and its views.
 
@@ -46,7 +43,7 @@ Add one array entry to `SettingsModel::get_fields()` and read it with `SettingsM
 
 ## Local test site
 
-`composer playground` starts WordPress Playground with this directory mounted as the plugin. `blueprint.json` turns on `WP_DEBUG` and `WP_DEBUG_LOG` and runs `bin/playground-demo.php`, which activates the plugin, saves example settings and creates three example entries (one featured) and the page `/modern-image-format-replacer-demo/` with the shortcode.
+`composer playground` starts WordPress Playground with this directory mounted as the plugin. `blueprint.json` turns on `WP_DEBUG` and `WP_DEBUG_LOG` and runs `bin/playground-demo.php`, which activates the plugin, saves example settings, creates three posts and the page `/modern-image-format-replacer-demo/` with the shortcode.
 
 Playground keeps the site between starts; the demo script only runs while that page does not exist. To start from scratch:
 

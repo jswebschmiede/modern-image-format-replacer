@@ -9,10 +9,8 @@ declare( strict_types=1 );
 
 namespace Jswebforge\ModernImageFormatReplacer\Common;
 
-use Jswebforge\ModernImageFormatReplacer\Controllers\PostTypeController;
 use Jswebforge\ModernImageFormatReplacer\Controllers\SettingsController;
 use Jswebforge\ModernImageFormatReplacer\Controllers\ShortcodeController;
-use Jswebforge\ModernImageFormatReplacer\Controllers\ToggleController;
 
 \defined( 'ABSPATH' ) || exit;
 
@@ -103,13 +101,11 @@ class Plugin {
 			// Runs outside of is_admin() because update checks also run via cron.
 			new Updater(),
 			new Assets(),
-			new PostTypeController(),
 			new ShortcodeController(),
 		);
 
 		if ( is_admin() ) {
 			$services[] = new SettingsController();
-			$services[] = new ToggleController();
 		}
 
 		return $services;

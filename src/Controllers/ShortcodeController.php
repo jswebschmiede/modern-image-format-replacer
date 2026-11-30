@@ -79,7 +79,7 @@ class ShortcodeController implements Hookable {
 	 *
 	 * @param string[] $post_types Post type names.
 	 * @param int      $count      Number of entries.
-	 * @return array<int, array{title: string, url: string, date: string, featured: bool}> Date is empty when hidden.
+	 * @return array<int, array{title: string, url: string, date: string}> Date is empty when hidden.
 	 */
 	private function get_items( array $post_types, int $count ): array {
 		$by_title  = 'title' === SettingsModel::get( 'order' );
@@ -105,10 +105,9 @@ class ShortcodeController implements Hookable {
 			}
 
 			$items[] = array(
-				'title'    => get_the_title( $post ),
-				'url'      => (string) get_permalink( $post ),
-				'date'     => $show_date ? (string) get_the_date( '', $post ) : '',
-				'featured' => PostTypeController::is_featured( $post->ID ),
+				'title' => get_the_title( $post ),
+				'url'   => (string) get_permalink( $post ),
+				'date'  => $show_date ? (string) get_the_date( '', $post ) : '',
 			);
 		}
 

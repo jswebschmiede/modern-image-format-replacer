@@ -8,7 +8,7 @@
  * @var string                                                                  $greeting Greeting text, may be empty.
  * @var string                                                                  $intro    Plain text with line breaks, may be empty.
  * @var string                                                                  $layout   "list" or "grid".
- * @var array<int, array{title: string, url: string, date: string, featured: bool}> $items    Entries.
+ * @var array<int, array{title: string, url: string, date: string}> $items    Entries.
  *
  * @package modern-image-format-replacer
  */
@@ -44,11 +44,6 @@ $list_classes = 'grid' === $layout
 					<a class="mifr:font-medium mifr:underline-offset-4 mifr:hover:underline" href="<?php echo esc_url( $item['url'] ); ?>">
 						<?php echo esc_html( $item['title'] ); ?>
 					</a>
-					<?php if ( $item['featured'] ) : ?>
-						<span class="mifr:ml-2 mifr:rounded-full mifr:bg-amber-100 mifr:px-2 mifr:py-0.5 mifr:text-xs mifr:text-amber-900">
-							<?php esc_html_e( 'Featured', 'modern-image-format-replacer' ); ?>
-						</span>
-					<?php endif; ?>
 					<?php if ( '' !== $item['date'] ) : ?>
 						<p class="mifr:mt-1 mifr:mb-0 mifr:text-xs mifr:opacity-70"><?php echo esc_html( $item['date'] ); ?></p>
 					<?php endif; ?>

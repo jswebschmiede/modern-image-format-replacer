@@ -10,20 +10,20 @@ WordPress plugin template (PHP 8.3, WP 7.0+). `bin/setup.php` turns it into a ne
 
 `bin/setup.php` renames everything by plain text replacement. Write names only in these exact forms so a generated plugin has no leftovers:
 
-| Token                          | Use                                                                       |
-| ------------------------------ | ------------------------------------------------------------------------- |
-| `modern-image-format-replacer`           | Slug, text domain, handles, file names                                    |
-| `modern_image_format_replacer`           | Option names, hooks, shortcode, meta keys                                 |
-| `MODERN_IMAGE_FORMAT_REPLACER`           | Constants                                                                 |
-| `Jswebforge\ModernImageFormatReplacer` | Namespace                                                                 |
-| `pb` + `:` `_` `)`             | Tailwind prefix (`mifr:flex`), post type and taxonomy prefix (`mifr_example`) |
+| Token                                  | Use                                       |
+| -------------------------------------- | ----------------------------------------- |
+| `modern-image-format-replacer`         | Slug, text domain, handles, file names    |
+| `modern_image_format_replacer`         | Option names, hooks, shortcode, meta keys |
+| `MODERN_IMAGE_FORMAT_REPLACER`         | Constants                                 |
+| `Jswebforge\ModernImageFormatReplacer` | Namespace                                 |
+| `pb` + `:` `_` `)`                     | Tailwind prefix (`mifr:flex`)             |
 
 ## Conventions
 
 - WPCS `WordPress-Core`: long `array()`, spaces inside parentheses, first-class callables as `foo( ... )` (Rector writes `foo(...)`; phpcs rejects it).
 - Services implement `Hookable`; `init()` only adds hooks. Register them in `Plugin::get_services()`, admin-only ones in the `is_admin()` branch.
 - Views escape late; controllers sanitize input on read (`wp_unslash()` first). State-changing requests check nonce and capability.
-- `uninstall.php` and `bin/playground-demo.php` run without the plugin loaded: option, post type and meta names are literals there. Keep them in sync with the class constants.
+- `uninstall.php` and `bin/playground-demo.php` run without the plugin loaded: option names are literals there. Keep them in sync with the class constants.
 - Code, comments and UI strings in English. German lives in `languages/modern-image-format-replacer-de_DE.po`.
 - In wp-admin, core's unlayered CSS beats the layered Tailwind utilities: use the important modifier (`mifr:mt-4!`) when a utility has no effect there.
 - A new dev-only file or folder goes into `EXCLUDED_*` in `bin/package.php` and gets an `export-ignore` line in `.gitattributes`.

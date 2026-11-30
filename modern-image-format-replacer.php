@@ -34,7 +34,6 @@ define( 'MODERN_IMAGE_FORMAT_REPLACER_PLUGIN_VERSION', $modern_image_format_repl
 
 unset( $modern_image_format_replacer_headers );
 
-use Jswebforge\ModernImageFormatReplacer\Common\Lifecycle;
 use Jswebforge\ModernImageFormatReplacer\Common\Plugin;
 
 $modern_image_format_replacer_autoload = plugin_dir_path( __FILE__ ) . 'vendor/autoload.php';
@@ -58,9 +57,6 @@ if ( ! file_exists( $modern_image_format_replacer_autoload ) ) {
 require_once $modern_image_format_replacer_autoload;
 
 unset( $modern_image_format_replacer_autoload );
-
-register_activation_hook( __FILE__, array( Lifecycle::class, 'activate' ) );
-register_deactivation_hook( __FILE__, array( Lifecycle::class, 'deactivate' ) );
 
 add_action(
 	'plugins_loaded',

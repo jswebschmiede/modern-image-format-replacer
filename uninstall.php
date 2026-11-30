@@ -5,7 +5,7 @@
  * Runs without the plugin autoloader, so the option name is a literal
  * (SettingsModel::OPTION_NAME). All settings share this one option, so new
  * settings need no change here. On multisite the data is removed from every
- * site in the network. Posts of the example post type are kept.
+ * site in the network.
  *
  * @package modern-image-format-replacer
  */
