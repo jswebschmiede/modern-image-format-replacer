@@ -142,7 +142,8 @@ class Updater implements Hookable {
 			return;
 		}
 
-		$plugins = (array) ( $options['plugins'] ?? array() );
+		// bulk_upgrade() passes `plugins`, upgrade() (single and automatic updates) passes `plugin`.
+		$plugins = (array) ( $options['plugins'] ?? $options['plugin'] ?? array() );
 		if ( in_array( $this->basename, $plugins, true ) ) {
 			delete_transient( self::CACHE_KEY );
 		}

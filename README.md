@@ -1,4 +1,4 @@
-# modern-image-format-replacer
+# Modern Image Format Replacer
 
 Replaces the file of an image in the media library while keeping the attachment (ID, title, alt text, date, file name). Requires **Modern Image Formats** (`webp-uploads`) and lets it rebuild its WebP/AVIF files. Links in post content are updated to the new sizes. Use "Replace file" in the attachment details of the media library or the media modal.
 
@@ -92,7 +92,7 @@ JavaScript strings are extracted from `build/`, so the JSON files match the scri
 The `Update URI` header points at GitHub, so WordPress asks `Updater` instead of wordpress.org. `Updater` reads the latest release of `jswebschmiede/modern-image-format-replacer` and offers the attached `modern-image-format-replacer-<version>.zip`.
 
 1. Raise `Version` in the plugin header (the only place the version is stored) and commit.
-2. `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin master vX.Y.Z`
+2. `git push origin master`, then `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z`. Push the tag on its own: when v0.2.0 was pushed together with `master`, GitHub started no run for the tag.
 
 `.github/workflows/build.yml` runs on every push to `master` and on pull requests: ESLint, Stylelint, Rector, PHPCS and `composer production`; the zip is kept as a workflow artifact. On a `v*` tag it first checks the tag against the `Version` header (`php bin/package.php --check-tag=vX.Y.Z`) and then creates the GitHub release with the zip attached.
 
