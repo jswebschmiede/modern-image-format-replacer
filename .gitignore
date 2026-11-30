@@ -29,3 +29,6 @@ dist
 .env
 .env.local
 release.md
+
+# Playground test downloads (tests/playground/run.sh)
+tests/playground/.cache

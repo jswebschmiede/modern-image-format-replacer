@@ -23,6 +23,7 @@ languages/                  .pot, .po; .mo/.json/.l10n.php are generated
 bin/package.php             Builds the release zip
 bin/playground-demo.php     Activates the plugin on the Playground site (blueprint.json)
 docs/                       Developer documentation (not shipped in the zip)
+tests/playground/           Reproducible Playground checks with webp-uploads (not shipped)
 ```
 
 Classes live under `Jswebforge\ModernImageFormatReplacer\` (Composer PSR-4 from `src/`).
@@ -49,6 +50,8 @@ Playground keeps the site between starts; the demo script returns once the plugi
 ```bash
 npx @wp-playground/cli@latest start --php=8.3 --blueprint=blueprint.json --reset
 ```
+
+For scripted checks against a fresh site with Modern Image Formats active, use `tests/playground/run.sh <script.php>`; see [tests/playground/README.md](tests/playground/README.md).
 
 ## Conventions
 

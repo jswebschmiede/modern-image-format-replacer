@@ -1,0 +1,13 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"steps": [
+		{
+			"step": "activatePlugin",
+			"pluginPath": "webp-uploads/load.php"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "modern-image-format-replacer/modern-image-format-replacer.php"
+		}
+	]
+}

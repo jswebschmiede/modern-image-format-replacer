@@ -15,4 +15,5 @@
 /pnpm-lock.yaml export-ignore
 /postcss.config.js export-ignore
 /rector.php export-ignore
+/tests export-ignore
 /webpack.config.js export-ignore
