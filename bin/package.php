@@ -89,7 +89,7 @@ final readonly class Plugin_Package {
 			return 1;
 		}
 
-		if ( ! is_file( $this->root . '/build/frontend.asset.php' ) || ! is_file( $this->root . '/build/admin.asset.php' ) ) {
+		if ( ! is_file( $this->root . '/build/admin.asset.php' ) ) {
 			fwrite( STDERR, "build/ is incomplete. Run pnpm run build first.\n" );
 			return 1;
 		}

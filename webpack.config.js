@@ -12,7 +12,6 @@ module.exports = {
 	...defaultConfig,
 	entry: {
 		admin: path.resolve( __dirname, 'assets/js/admin.js' ),
-		frontend: path.resolve( __dirname, 'assets/js/frontend.js' ),
 	},
 	output: {
 		...defaultConfig.output,

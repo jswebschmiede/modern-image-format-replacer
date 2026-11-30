@@ -40,7 +40,7 @@ final class View {
 	}
 
 	/**
-	 * Returns a rendered template as a string, e.g. for shortcodes.
+	 * Returns a rendered template as a string.
 	 *
 	 * @param string               $template Template path relative to views/, without .php.
 	 * @param array<string, mixed> $data     Variables made available to the template.

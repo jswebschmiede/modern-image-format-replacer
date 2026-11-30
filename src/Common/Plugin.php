@@ -10,7 +10,6 @@ declare( strict_types=1 );
 namespace Jswebforge\ModernImageFormatReplacer\Common;
 
 use Jswebforge\ModernImageFormatReplacer\Controllers\SettingsController;
-use Jswebforge\ModernImageFormatReplacer\Controllers\ShortcodeController;
 
 \defined( 'ABSPATH' ) || exit;
 
@@ -101,7 +100,6 @@ class Plugin {
 			// Runs outside of is_admin() because update checks also run via cron.
 			new Updater(),
 			new Assets(),
-			new ShortcodeController(),
 		);
 
 		if ( is_admin() ) {

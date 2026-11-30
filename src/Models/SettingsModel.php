@@ -53,52 +53,7 @@ class SettingsModel {
 	 * @phpstan-return array<string, Field>
 	 */
 	public static function get_fields(): array {
-		return array(
-			'greeting'   => array(
-				'type'        => 'text',
-				'label'       => __( 'Greeting', 'modern-image-format-replacer' ),
-				'description' => __( 'Shown above the list. Leave empty to hide it.', 'modern-image-format-replacer' ),
-				'default'     => '',
-			),
-			'intro'      => array(
-				'type'        => 'textarea',
-				'label'       => __( 'Introduction', 'modern-image-format-replacer' ),
-				'description' => __( 'Shown below the greeting. Line breaks are kept.', 'modern-image-format-replacer' ),
-				'default'     => '',
-			),
-			'layout'     => array(
-				'type'        => 'select',
-				'label'       => __( 'Layout', 'modern-image-format-replacer' ),
-				'description' => __( 'How the shortcode arranges the entries.', 'modern-image-format-replacer' ),
-				'choices'     => array(
-					'list' => __( 'List', 'modern-image-format-replacer' ),
-					'grid' => __( 'Grid', 'modern-image-format-replacer' ),
-				),
-				'default'     => 'list',
-			),
-			'order'      => array(
-				'type'    => 'radio',
-				'label'   => __( 'Order', 'modern-image-format-replacer' ),
-				'choices' => array(
-					'date'  => __( 'Newest first', 'modern-image-format-replacer' ),
-					'title' => __( 'Alphabetical', 'modern-image-format-replacer' ),
-				),
-				'default' => 'date',
-			),
-			'show_date'  => array(
-				'type'        => 'checkbox',
-				'label'       => __( 'Date', 'modern-image-format-replacer' ),
-				'description' => __( 'Show the publication date of each entry.', 'modern-image-format-replacer' ),
-				'default'     => true,
-			),
-			'post_types' => array(
-				'type'        => 'checkbox-list',
-				'label'       => __( 'Content types', 'modern-image-format-replacer' ),
-				'description' => __( 'The shortcode lists the latest entries of these content types.', 'modern-image-format-replacer' ),
-				'choices'     => self::get_post_type_choices(),
-				'default'     => array( 'post' ),
-			),
-		);
+		return array();
 	}
 
 	/**
@@ -106,7 +61,7 @@ class SettingsModel {
 	 *
 	 * Falls back to the field default while the key has not been saved, so new
 	 * fields work without a migration. Stored values are sanitized again, which
-	 * drops choices that no longer exist (e.g. an unregistered post type).
+	 * drops choices that no longer exist.
 	 *
 	 * @param string $key Setting key from get_fields().
 	 * @return mixed Sanitized value; null for an unknown key.
@@ -150,25 +105,6 @@ class SettingsModel {
 		}
 
 		return $sanitized;
-	}
-
-	/**
-	 * Gets selectable post types for the settings checkboxes.
-	 *
-	 * @return array<string, string> Post type name => label.
-	 */
-	public static function get_post_type_choices(): array {
-		$choices = array();
-
-		foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $post_type ) {
-			if ( ! self::is_selectable_post_type( $post_type->name ) ) {
-				continue;
-			}
-
-			$choices[ $post_type->name ] = sprintf( '%s (%s)', $post_type->labels->name, $post_type->name );
-		}
-
-		return $choices;
 	}
 
 	/**
@@ -220,23 +156,5 @@ class SettingsModel {
 		}
 
 		return array_values( array_unique( $selected ) );
-	}
-
-	/**
-	 * Whether a post type may be selected.
-	 *
-	 * Requires a registered public post type and excludes attachments and internal post types.
-	 *
-	 * @param string $post_type Post type name.
-	 * @return bool
-	 */
-	private static function is_selectable_post_type( string $post_type ): bool {
-		$post_type_object = get_post_type_object( $post_type );
-
-		if ( ! $post_type_object || ! $post_type_object->public || 'attachment' === $post_type ) {
-			return false;
-		}
-
-		return ! str_starts_with( $post_type, 'wp_' );
 	}
 }

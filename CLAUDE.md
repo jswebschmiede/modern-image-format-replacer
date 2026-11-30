@@ -10,13 +10,13 @@ WordPress plugin template (PHP 8.3, WP 7.0+). `bin/setup.php` turns it into a ne
 
 `bin/setup.php` renames everything by plain text replacement. Write names only in these exact forms so a generated plugin has no leftovers:
 
-| Token                                  | Use                                       |
-| -------------------------------------- | ----------------------------------------- |
-| `modern-image-format-replacer`         | Slug, text domain, handles, file names    |
-| `modern_image_format_replacer`         | Option names, hooks, shortcode, meta keys |
-| `MODERN_IMAGE_FORMAT_REPLACER`         | Constants                                 |
-| `Jswebforge\ModernImageFormatReplacer` | Namespace                                 |
-| `pb` + `:` `_` `)`                     | Tailwind prefix (`mifr:flex`)             |
+| Token                                  | Use                                    |
+| -------------------------------------- | -------------------------------------- |
+| `modern-image-format-replacer`         | Slug, text domain, handles, file names |
+| `modern_image_format_replacer`         | Option names, hooks, meta keys         |
+| `MODERN_IMAGE_FORMAT_REPLACER`         | Constants                              |
+| `Jswebforge\ModernImageFormatReplacer` | Namespace                              |
+| `pb` + `:` `_` `)`                     | Tailwind prefix (`mifr:flex`)          |
 
 ## Conventions
 
@@ -38,4 +38,4 @@ WordPress plugin template (PHP 8.3, WP 7.0+). `bin/setup.php` turns it into a ne
     npx @wp-playground/cli@latest php --auto-mount --php=8.3 --mount=<script-dir>:/tests \
       --define-bool WP_DEBUG true --define-bool WP_DEBUG_LOG true -- /tests/<script>.php
     ```
-    The script starts with `require '/wordpress/wp-load.php';`. `composer playground` serves the full site with demo content.
+    The script starts with `require '/wordpress/wp-load.php';`. `composer playground` serves the site and opens the settings page.

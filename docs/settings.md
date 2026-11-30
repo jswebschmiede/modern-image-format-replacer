@@ -10,16 +10,12 @@ The settings page under **Settings → modern-image-format-replacer** is built w
 | `views/admin-settings.php`               | Page wrapper with the form                                            |
 | `uninstall.php`                          | Deletes the option                                                    |
 
-All values are stored in **one option**, `modern_image_format_replacer_settings`, as an associative array:
+`get_fields()` is empty until fields are added. All values are then stored in **one option**, `modern_image_format_replacer_settings`, as an associative array:
 
 ```php
 array(
-	'greeting'   => 'Hello',
-	'intro'      => "Line one\nLine two",
-	'layout'     => 'grid',
-	'order'      => 'date',
-	'show_date'  => true,
-	'post_types' => array( 'post', 'page' ),
+	'title'   => 'Hello',
+	'enabled' => true,
 )
 ```
 
@@ -28,16 +24,15 @@ array(
 ```php
 use Jswebforge\ModernImageFormatReplacer\Models\SettingsModel;
 
-$layout     = (string) SettingsModel::get( 'layout' );
-$show_date  = (bool) SettingsModel::get( 'show_date' );
-$post_types = (array) SettingsModel::get( 'post_types' );
+$title   = (string) SettingsModel::get( 'title' );
+$enabled = (bool) SettingsModel::get( 'enabled' );
 ```
 
 - The value is already sanitized. The cast only tells PHP and your IDE the type; the [type table](#field-types) lists what each type returns.
 - Until the settings page has been saved, or for a field added after the last save, `get()` returns the field's `default`.
-- Stored values are validated again on every read. A choice that no longer exists, such as an unregistered post type, is dropped.
+- Stored values are validated again on every read. A choice that no longer exists is dropped.
 - An unknown key returns `null` and triggers a `_doing_it_wrong()` notice when `WP_DEBUG` is on.
-- Call `get()` on `init` or later. Labels are translated and the post type choices need registered post types.
+- Call `get()` on `init` or later, because labels are translated.
 
 ## Adding a field
 
@@ -139,7 +134,7 @@ You can add more keys for your own types; views receive the whole definition as 
 ),
 ```
 
-`choices` can be computed, as `post_types` does with `SettingsModel::get_post_type_choices()`. They are evaluated on every `get()` and on save, so keep them cheap.
+`choices` can be computed. They are evaluated on every `get()` and on save, so keep them cheap.
 
 ### Outputting values
 
@@ -182,15 +177,15 @@ As an example, a `number` type with `min` and `max`:
 
 **2. View**: create `views/fields/number.php`. Every view receives these variables:
 
-| Variable       | Content                                                     |
-| -------------- | ----------------------------------------------------------- |
+| Variable       | Content                                                               |
+| -------------- | --------------------------------------------------------------------- |
 | `$id`          | `modern_image_format_replacer_settings-<key>`; matches the row label  |
 | `$name`        | `modern_image_format_replacer_settings[<key>]`; append `[]` for lists |
-| `$value`       | Current value from `SettingsModel::get()`                   |
-| `$label`       | Field label                                                 |
-| `$description` | Description or `''`                                         |
-| `$choices`     | Choices or `array()`                                        |
-| `$field`       | The complete definition, for keys like `min`/`max`          |
+| `$value`       | Current value from `SettingsModel::get()`                             |
+| `$label`       | Field label                                                           |
+| `$description` | Description or `''`                                                   |
+| `$choices`     | Choices or `array()`                                                  |
+| `$field`       | The complete definition, for keys like `min`/`max`                    |
 
 ```php
 <?php

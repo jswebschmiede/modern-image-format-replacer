@@ -26,27 +26,12 @@ class Assets implements Hookable {
 	public const string ADMIN_HANDLE = 'modern-image-format-replacer-admin';
 
 	/**
-	 * Handle of the frontend script and style.
-	 */
-	public const string FRONTEND_HANDLE = 'modern-image-format-replacer-frontend';
-
-	/**
 	 * Registers asset hooks.
 	 *
 	 * @return void
 	 */
 	public function init(): void {
-		add_action( 'wp_enqueue_scripts', array( $this, 'register_frontend' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin' ) );
-	}
-
-	/**
-	 * Registers the frontend entry. Components enqueue it when they render.
-	 *
-	 * @return void
-	 */
-	public function register_frontend(): void {
-		$this->register_entry( 'frontend', self::FRONTEND_HANDLE );
 	}
 
 	/**
@@ -65,16 +50,6 @@ class Assets implements Hookable {
 			wp_enqueue_script( self::ADMIN_HANDLE );
 			wp_enqueue_style( self::ADMIN_HANDLE );
 		}
-	}
-
-	/**
-	 * Enqueues the frontend entry. Safe to call while rendering content.
-	 *
-	 * @return void
-	 */
-	public static function enqueue_frontend(): void {
-		wp_enqueue_script( self::FRONTEND_HANDLE );
-		wp_enqueue_style( self::FRONTEND_HANDLE );
 	}
 
 	/**

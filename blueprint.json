@@ -1,7 +1,7 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"login": true,
-	"landingPage": "/modern-image-format-replacer-demo/",
+	"landingPage": "/wp-admin/options-general.php?page=modern-image-format-replacer",
 	"steps": [
 		{
 			"step": "defineWpConfigConsts",

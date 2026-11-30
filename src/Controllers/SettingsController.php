@@ -70,14 +70,20 @@ class SettingsController implements Hookable {
 			)
 		);
 
+		$fields = SettingsModel::get_fields();
+
+		if ( array() === $fields ) {
+			return;
+		}
+
 		add_settings_section(
 			self::SECTION,
-			__( 'Shortcode', 'modern-image-format-replacer' ),
-			array( $this, 'render_section' ),
+			__( 'Settings', 'modern-image-format-replacer' ),
+			'__return_null',
 			SettingsModel::MENU_SLUG
 		);
 
-		foreach ( SettingsModel::get_fields() as $key => $field ) {
+		foreach ( $fields as $key => $field ) {
 			$id = SettingsModel::OPTION_NAME . '-' . $key;
 
 			add_settings_field(
@@ -108,21 +114,6 @@ class SettingsController implements Hookable {
 		}
 
 		View::display( 'admin-settings' );
-	}
-
-	/**
-	 * Renders the section intro.
-	 *
-	 * @return void
-	 */
-	public function render_section(): void {
-		echo '<p>';
-		printf(
-			/* translators: %s: Shortcode tag. */
-			esc_html__( 'These settings control the output of the %s shortcode.', 'modern-image-format-replacer' ),
-			'<code>[' . esc_html( ShortcodeController::TAG ) . ']</code>'
-		);
-		echo '</p>';
 	}
 
 	/**
