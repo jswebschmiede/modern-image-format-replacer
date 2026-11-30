@@ -1,6 +1,7 @@
 # Development-only paths omitted from git archive.
 /.editorconfig export-ignore
 /.gitattributes export-ignore
+/.github export-ignore
 /.gitignore export-ignore
 /.prettierrc export-ignore
 /.stylelintrc.json export-ignore

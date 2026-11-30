@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Modern Image Format Replacer
  * Description: This plugin is a image replace plugin for the webp-uploads plugin.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires at least: 7.0
  * Requires PHP: 8.3
  * Requires Plugins: webp-uploads

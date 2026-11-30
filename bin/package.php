@@ -2,6 +2,9 @@
 /**
  * Builds a distributable plugin zip in dist/.
  *
+ * With --check-tag=vX.Y.Z it only compares the tag with the Version header
+ * and exits non-zero on a mismatch (used by .github/workflows/build.yml).
+ *
  * @package modern-image-format-replacer
  */
 
@@ -17,8 +20,16 @@ if ( ! class_exists( ZipArchive::class ) ) {
 	exit( 1 );
 }
 
-$exit_code = ( new Plugin_Package( dirname( __DIR__ ) ) )->run();
-exit( $exit_code );
+$plugin_package = new Plugin_Package( dirname( __DIR__ ) );
+$check_tag      = null;
+
+foreach ( array_slice( $argv, 1 ) as $argument ) {
+	if ( str_starts_with( $argument, '--check-tag=' ) ) {
+		$check_tag = substr( $argument, strlen( '--check-tag=' ) );
+	}
+}
+
+exit( null === $check_tag ? $plugin_package->run() : $plugin_package->check_tag( $check_tag ) );
 
 /**
  * Packages the plugin folder into a versioned zip archive.
@@ -54,6 +65,7 @@ final readonly class Plugin_Package {
 	 */
 	private const array EXCLUDED_PREFIXES = array(
 		'.git/',
+		'.github/',
 		'.idea/',
 		'.vscode/',
 		'assets/',
@@ -123,6 +135,24 @@ final readonly class Plugin_Package {
 		}
 
 		fwrite( STDOUT, $zip_path . "\n" );
+		return 0;
+	}
+
+	/**
+	 * Compares a release tag with the Version header.
+	 *
+	 * @param string $tag Tag name, e.g. v1.2.3.
+	 * @return int Process exit code.
+	 */
+	public function check_tag( string $tag ): int {
+		$expected = 'v' . $this->read_version();
+
+		if ( $tag !== $expected ) {
+			fwrite( STDERR, "Tag {$tag} does not match the plugin version ({$expected}). Raise Version in the plugin header or fix the tag.\n" );
+			return 1;
+		}
+
+		fwrite( STDOUT, "Tag {$tag} matches the plugin version.\n" );
 		return 0;
 	}
 

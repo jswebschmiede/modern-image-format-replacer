@@ -23,6 +23,7 @@ bin/package.php             Builds the release zip
 bin/playground-demo.php     Activates the plugin on the Playground site (blueprint.json)
 docs/                       Developer documentation (not shipped in the zip)
 tests/playground/           Reproducible Playground checks with webp-uploads (not shipped)
+.github/workflows/build.yml Lint, package and release (see Releases and updates)
 ```
 
 Classes live under `Jswebforge\ModernImageFormatReplacer\` (Composer PSR-4 from `src/`).
@@ -90,10 +91,12 @@ JavaScript strings are extracted from `build/`, so the JSON files match the scri
 
 The `Update URI` header points at GitHub, so WordPress asks `Updater` instead of wordpress.org. `Updater` reads the latest release of `jswebschmiede/modern-image-format-replacer` and offers the attached `modern-image-format-replacer-<version>.zip`.
 
-1. Raise `Version` in the plugin header (the only place the version is stored).
-2. `composer production`
-3. `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin master vX.Y.Z`
-4. `gh release create vX.Y.Z dist/modern-image-format-replacer-X.Y.Z.zip --title "vX.Y.Z" --generate-notes`
+1. Raise `Version` in the plugin header (the only place the version is stored) and commit.
+2. `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin master vX.Y.Z`
+
+`.github/workflows/build.yml` runs on every push to `master` and on pull requests: ESLint, Stylelint, Rector, PHPCS and `composer production`; the zip is kept as a workflow artifact. On a `v*` tag it first checks the tag against the `Version` header (`php bin/package.php --check-tag=vX.Y.Z`) and then creates the GitHub release with the zip attached.
+
+Without the workflow: `composer production`, then `gh release create vX.Y.Z dist/modern-image-format-replacer-X.Y.Z.zip --title "vX.Y.Z" --generate-notes`.
 
 ## License
 
